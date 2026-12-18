@@ -189,18 +189,18 @@ require('gitsigns').setup {
 
     -- Actions
     map('n', '<leader>hs', gitsigns.stage_hunk)
-    -- map('n', '<leader>hr', gitsigns.reset_hunk)
+    map('n', '<leader>hr', gitsigns.reset_hunk)
 
     map('v', '<leader>hs', function()
       gitsigns.stage_hunk({ vim.fn.line('.'), vim.fn.line('v') })
     end)
 
-    -- map('v', '<leader>hr', function()
-    --   gitsigns.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') })
-    -- end)
+    map('v', '<leader>hr', function()
+      gitsigns.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+    end)
 
     map('n', '<leader>hS', gitsigns.stage_buffer)
-    -- map('n', '<leader>hR', gitsigns.reset_buffer)
+    map('n', '<leader>hR', gitsigns.reset_buffer)
     map('n', '<leader>hp', gitsigns.preview_hunk)
     map('n', '<leader>hi', gitsigns.preview_hunk_inline)
 
@@ -227,12 +227,12 @@ require('gitsigns').setup {
 }
 
 vim.keymap.set('n', '<leader>hB', '<cmd>Git blame<CR>')
-vim.keymap.set('n', '<leader>gc', '<cmd>Git commit --verbose<CR>')
-vim.keymap.set('n', '<leader>gC', '<cmd>Git commit --verbose --all<CR>')
-vim.keymap.set('n', '<leader>ga', '<cmd>Git commit --verbose --amend<CR>')
-vim.keymap.set('n', '<leader>gA', '<cmd>Git commit --verbose --amend --all<CR>')
+vim.keymap.set('n', '<leader>gc', '<cmd>silent w | Git commit --verbose<CR>')
+vim.keymap.set('n', '<leader>gC', '<cmd>silent w | Git commit --verbose --all<CR>')
+vim.keymap.set('n', '<leader>ga', '<cmd>silent w | Git commit --verbose --amend<CR>')
+vim.keymap.set('n', '<leader>gA', '<cmd>silent w | Git commit --verbose --amend --all<CR>')
 vim.keymap.set('n', '<leader>gl', '<cmd>Git log --decorate --oneline --graph<CR>')
-vim.keymap.set('n', '<leader>gs', '<cmd>Git status<CR>')
+vim.keymap.set('n', '<leader>gs', '<cmd>silent w | Git status<CR>')
 
 require('lualine').setup {}
 
