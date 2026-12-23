@@ -106,11 +106,11 @@ if vim.fn.mapcheck('grt', 'n') ~= '' then vim.keymap.del("n", "grt") end
 
 -- Highlight when yanking (copying) text.
 -- Try it with `yap` in normal mode. See `:h vim.hl.on_yank()`
-if vim.hl ~= nil and vim.hl.on_yank ~= nil then
+if vim.hl ~= nil and vim.hl.hl_op ~= nil then
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     callback = function()
-      vim.hl.on_yank()
+      vim.hl.hl_op()
     end,
   })
 end
